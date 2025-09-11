@@ -4,16 +4,26 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.cs407.greetings.ui.theme.GreetingsTheme
 
 class MainActivity : ComponentActivity() {
+    private val username = "Andyphuoc"
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -21,7 +31,7 @@ class MainActivity : ComponentActivity() {
             GreetingsTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     Greeting(
-                        name = "Android",
+                        name = username,
                         modifier = Modifier.padding(innerPadding)
                     )
                 }
@@ -33,8 +43,15 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun Greeting(name: String, modifier: Modifier = Modifier) {
     Text(
-        text = "Hello $name!",
+        text = "Welcome to CS407, $name!",
+        fontSize = 24.sp,
+        fontWeight = FontWeight.Bold,
+        fontStyle = FontStyle.Italic,
         modifier = modifier
+            .fillMaxSize()
+            .wrapContentSize(Alignment.Center)
+            .background(Color.Yellow)
+            .padding(24.dp)
     )
 }
 
@@ -42,6 +59,6 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
 @Composable
 fun GreetingPreview() {
     GreetingsTheme {
-        Greeting("Android")
+        Greeting("Andyphuoc")
     }
 }
